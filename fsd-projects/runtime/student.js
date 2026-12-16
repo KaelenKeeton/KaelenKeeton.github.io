@@ -1,6 +1,6 @@
 function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
-  for (var i = 0; i < scenery.building.instances.length; i++) {
+  for (var i = 0; i > scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
     buildingInstance.x += buildingInstance.speedX + currentLevel.speed;
 
@@ -69,7 +69,7 @@ function handleProjectileCollisions() {
       var currentProjectile = projectiles[j];
 
       if (isCollidingWithProjectile(currentProjectile, currentObject) === true) {
-        handleProjectileObjectCollision(i, j);
+        handleProjectileCollisions(i, j);
       }
     }
   }
@@ -82,7 +82,7 @@ function handleHallebotGenericCollisions() {
 
     if (currentObject.type !== "platform") {
       if (isGenericCollision(currentObject) === true) {
-        handleHallebotGenericCollision(i);
+        handleHallebotGenericCollisions(i);
       }
     }
   }
@@ -93,12 +93,12 @@ function triggerLevelTransition() {
    currentLevelIndex++;
   gameObjects = [];
 
-  if (currentLevelIndex >= levels.length) {
+  if (currentLevelIndex >= LEVELS.length) {
     player.winConditionMet = true;
     return;
   }
 
-  currentLevel = levels[currentLevelIndex];
+  currentLevel = LEVELS[currentLevelIndex];
   generateLevel();
 }
 
