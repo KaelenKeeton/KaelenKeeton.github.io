@@ -6,8 +6,13 @@ const LEVELS = [
     speed: 3,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 450, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1200, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 2300, y: groundY },
       { type: "enemy", kind: "bug", x: 2000, y: groundY },
+      { type: "enemy", kind: "bug", x: 2600, y: groundY },
+      { type: "enemy", kind: "bug", x: 2900, y: groundY },
       { type: "powerup", kind: "healthUp", x: 900, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 1800, y: groundY - 50 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -39,8 +44,18 @@ const LEVELS = [
     speed: 4,
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 2500, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 600, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1700, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 3200, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 4100, y: groundY },
       { type: "enemy", kind: "bug", x: 1000, y: groundY },
+      { type: "enemy", kind: "bug", x: 2000, y: groundY },
+      { type: "enemy", kind: "bug", x: 2800, y: groundY },
+      { type: "enemy", kind: "bug", x: 3600, y: groundY },
+      { type: "enemy", kind: "bug", x: 4250, y: groundY },
       { type: "powerup", kind: "healthUp", x: 3900, y: groundY - 60 },
+      { type: "powerup", kind: "healthUp", x: 850, y: groundY - 50 },
+      { type: "powerup", kind: "healthUp", x: 2300, y: groundY - 80 },
       {
         type: "platform",
         kind: "basicPlatform",
@@ -62,6 +77,12 @@ const LEVELS = [
         x: 3500,
         y: groundY - 80,
         hp: 0,
+      },
+      {
+        type: "platform",
+        kind: "basicPlatform",
+        x: 2100,
+        y: groundY - 110,
       },
 
       { type: "goal", kind: "flag", x: 4350, y: groundY },
@@ -151,7 +172,7 @@ const DEFAULT_VALUES = {
   },
   powerup: {
     healthUp: {
-      imageUrl: "images/interactable/health-up.png",
+      imageUrl: "images/interactable/healthUp.png",
       width: 32,
       height: 32,
       hitWidth: 32,
@@ -189,7 +210,7 @@ const DEFAULT_VALUES = {
   },
   platform: {
     basicPlatform: {
-      imageUrl: "images/interactable/basic-platform.png",
+      imageUrl: "images/interactable/basicPlatform.png",
       width: 200,
       height: 50,
       hitWidth: 200,

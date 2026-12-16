@@ -1,6 +1,6 @@
 function moveScenery() {
   // TODO 2: Move background scenery based on current level speed
-  for (var i = 0; i > scenery.building.instances.length; i++) {
+  for (var i = 0; i < scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
     buildingInstance.x += buildingInstance.speedX + currentLevel.speed;
 
@@ -21,7 +21,8 @@ function moveScenery() {
 function generateLevel() {
   // TODO 3: Generate the current level's game objects
   for (var i = 0; i < currentLevel.gameObjects.length; i++) {
-    create(currentLevel.gameObjects[i]);
+    var currentObject = currentLevel.gameObjects[i];
+    create(currentObject);
   }
 }
 
@@ -42,14 +43,14 @@ function create(obj) {
 
 function filterObjects(type) {
   // TODO 5: Return only the game objects of the specified type
-   var matchingObjects = [];
+  var matchingObjects = [];
 
   for (var i = 0; i < gameObjects.length; i++) {
     if (gameObjects[i].type === type) {
       matchingObjects.push(gameObjects[i]);
     }
-}
- return matchingObjects;
+  }
+  return matchingObjects;
 }
 
 function moveGameObjects(objectList) {
@@ -68,8 +69,8 @@ function handleProjectileCollisions() {
     for (var j = 0; j < projectiles.length; j++) {
       var currentProjectile = projectiles[j];
 
-      if (isCollidingWithProjectile(currentProjectile, currentObject) === true) {
-        handleProjectileCollisions(i, j);
+      if (isCollidingWithProjectile(currentObject, currentProjectile) === true) {
+        handleProjectileObjectCollision(j, i);
       }
     }
   }
@@ -82,7 +83,7 @@ function handleHallebotGenericCollisions() {
 
     if (currentObject.type !== "platform") {
       if (isGenericCollision(currentObject) === true) {
-        handleHallebotGenericCollisions(i);
+        handleHallebotGenericCollision(i);
       }
     }
   }
@@ -90,7 +91,7 @@ function handleHallebotGenericCollisions() {
 
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
-   currentLevelIndex++;
+  currentLevelIndex++;
   gameObjects = [];
 
   if (currentLevelIndex >= LEVELS.length) {
