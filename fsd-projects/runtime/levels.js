@@ -68,7 +68,7 @@ const LEVELS = [
         type: "platform",
         kind: "basicPlatform",
         x: 4000,
-        y: groundY - 40,
+        y: groundY - 30,
         contactHealthChange: -10,
       },
       {
@@ -92,12 +92,12 @@ const LEVELS = [
     name: "Level 3",
   speed: 5,
   gameObjects: [
-    { type: "platform", kind: "basicPlatform", x: 700, y: groundY - 70 },
+    { type: "platform", kind: "basicPlatform", x: 700, y: groundY - 30 },
     { type: "obstacle", kind: "spikes", x: 1200, y: groundY },
     { type: "enemy", kind: "bug", x: 1800, y: groundY },
     { type: "powerup", kind: "healthUp", x: 3500, y: groundY - 50 },
 
-    { type: "platform", kind: "basicPlatform", x: 2800, y: groundY - 110 },
+    { type: "platform", kind: "basicPlatform", x: 2800, y: groundY - 50 },
     { type: "obstacle", kind: "spikes", x: 3400, y: groundY },
     { type: "enemy", kind: "bug", x: 4000, y: groundY },
     { type: "powerup", kind: "healthUp", x: 1000, y: groundY - 50 },
@@ -107,12 +107,12 @@ const LEVELS = [
     { type: "enemy", kind: "bug", x: 2000, y: groundY },
     { type: "powerup", kind: "healthUp", x: 5000, y: groundY - 50 },
 
-    { type: "platform", kind: "basicPlatform", x: 2300, y: groundY - 100 },
+    { type: "platform", kind: "basicPlatform", x: 2300, y: groundY - 30 },
     { type: "obstacle", kind: "spikes", x: 2450, y: groundY },
     { type: "enemy", kind: "bug", x: 2600, y: groundY },
     { type: "powerup", kind: "healthUp", x: 5050, y: groundY - 50 },
 
-    { type: "platform", kind: "basicPlatform", x: 2900, y: groundY - 70 },
+    { type: "platform", kind: "basicPlatform", x: 2900, y: groundY - 30 },
     { type: "obstacle", kind: "spikes", x: 3050, y: groundY },
     { type: "enemy", kind: "bug", x: 3200, y: groundY },
     { type: "obstacle", kind: "spikes", x: 3400, y: groundY },
