@@ -69,7 +69,14 @@ $(function () {
     moveHallebot(); // Handles jumping and gravity
     handleHallebotGenericCollisions(); // Check for player collisions with interactables
     handleHallebotPlatformCollisions(); // Check for player collisions with platforms
-    handleHallebotGoalCollision(); // Check for player reaching the goal
+    if (health <= 0) {
+      if (currentAnimationType !== animationTypes.frontDeath) {
+        currentAnimationType = animationTypes.frontDeath;
+        frameIndex = 0;
+      }
+    } else {
+      handleHallebotGoalCollision(); // Check for player reaching the goal
+    }
     cleanupGameObjects(); // Remove any objects or projectiles marked for deletion
     keyboardControlActions(); // checks key presses and makes the player jump or shoot
   }
